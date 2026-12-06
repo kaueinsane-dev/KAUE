@@ -13,12 +13,12 @@ using UnityEngine;
 public class AtmosphereManager : MonoBehaviour
 {
     [Header("Escuridão e neblina")]
-    public Color ambientLight = new Color(0.04f, 0.04f, 0.05f);
+    public Color ambientLight = new Color(0.12f, 0.12f, 0.13f);
     public Color fogColor = new Color(0.02f, 0.02f, 0.03f);
-    public float fogDensity = 0.035f;
+    public float fogDensity = 0.02f;
 
     [Header("Luzes da casa")]
-    public float lightDimFactor = 0.7f;
+    public float lightDimFactor = 0.9f;
 
     [Header("Luz piscando sozinha")]
     public float minFlickerInterval = 4f;
