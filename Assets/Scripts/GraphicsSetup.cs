@@ -16,12 +16,15 @@ public class GraphicsSetup : MonoBehaviour
     public bool softShadows = true;
 
     [Header("Atmosfera de terror - Fase 4: mais escuro, mais neblina")]
-    public Color ambientLight = new Color(0.04f, 0.04f, 0.05f);
+    public Color ambientLight = new Color(0.12f, 0.12f, 0.13f);
     public Color fogColor = new Color(0.02f, 0.02f, 0.03f);
-    public float fogDensity = 0.035f;
+    public float fogDensity = 0.02f;
 
     private void Awake()
     {
+        // Luzes por pixel: sem isso, no celular as luzes (lanterna e luzes
+        // da casa) viram luz por vértice e as paredes grandes ficam pretas.
+        QualitySettings.pixelLightCount = 4;
         // Anti-aliasing: tira o serrilhado das bordas. É o principal culpado
         // do visual "quadrado" no celular.
         QualitySettings.antiAliasing = antiAliasing;
