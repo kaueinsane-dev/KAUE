@@ -48,9 +48,12 @@ public static class SetupCompleto
         };
 
         EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
-        EditorUtility.DisplayDialog("KAUE - Jogo Completo",
+        if (!Application.isBatchMode)
+        {
+            EditorUtility.DisplayDialog("KAUE - Jogo Completo",
             "Cenas criadas!\n\nMainMenu e Game estão em Assets/Scenes/ e já estão no Build Settings.\n\nO que foi montado:\n- Menu com KAUE assustador, JOGAR, CONTINUAR e Configurações\n- Game com casa, jogador, lanterna, sombra, história, HUD do celular,\n  pausa, Game Over e Você Escapou\n\nPara testar: abra a cena Game e aperte Play (WASD + mouse).\nPara o APK: File > Build Settings > Android > Switch Platform > Build.",
             "OK");
+        }
         Debug.Log("[KAUE] Jogo completo criado: MainMenu + Game.");
     }
 
@@ -94,7 +97,7 @@ public static class SetupCompleto
         go.transform.SetParent(parent, false);
         Text t = go.AddComponent<Text>();
         t.text = content;
-        t.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         t.fontSize = fontSize;
         t.color = color;
         t.alignment = anchor;
@@ -108,7 +111,7 @@ public static class SetupCompleto
         go.transform.SetParent(parent, false);
         Text t = go.AddComponent<Text>();
         t.text = content;
-        t.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         t.fontSize = fontSize;
         t.color = color;
         t.alignment = anchor;
@@ -134,7 +137,7 @@ public static class SetupCompleto
         labelGo.transform.SetParent(go.transform, false);
         Text t = labelGo.AddComponent<Text>();
         t.text = label;
-        t.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         t.fontSize = 22;
         t.color = Color.white;
         t.alignment = TextAnchor.MiddleCenter;
