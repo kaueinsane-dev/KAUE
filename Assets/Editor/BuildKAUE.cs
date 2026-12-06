@@ -8,7 +8,8 @@ using UnityEngine;
 /// Uso:
 ///   Unity -batchmode -nographics -projectPath <projeto> \
 ///     -executeMethod BuildKAUE.BuildAndroid -logFile build.log -quit
-/// Gera KAUE.apk na raiz do projeto.
+/// Gera KAUE.apk em build/Android/ (a pasta que o workflow do GitHub
+/// Actions publica como artefato KAUE-APK).
 /// </summary>
 public static class BuildKAUE
 {
@@ -52,8 +53,12 @@ public static class BuildKAUE
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
-        string outputPath = System.IO.Path.Combine(
-            System.IO.Directory.GetParent(Application.dataPath).FullName, "KAUE.apk");
+        // O workflow do GitHub Actions publica o artefato a partir de
+        // build/Android, então o APK precisa sair nessa pasta.
+        string projectRoot = System.IO.Directory.GetParent(Application.dataPath).FullName;
+        string outputDir = System.IO.Path.Combine(projectRoot, "build", "Android");
+        System.IO.Directory.CreateDirectory(outputDir);
+        string outputPath = System.IO.Path.Combine(outputDir, "KAUE.apk");
 
         BuildPlayerOptions options = new BuildPlayerOptions
         {
