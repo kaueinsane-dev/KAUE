@@ -209,7 +209,7 @@ public static class SetupCompleto
         GameObject sun = new GameObject("LuzAmbiente");
         Light sunLight = sun.AddComponent<Light>();
         sunLight.type = LightType.Directional;
-        sunLight.intensity = 0.12f;
+        sunLight.intensity = 0.3f;
         sunLight.color = new Color(0.6f, 0.65f, 0.8f);
         sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
@@ -288,6 +288,9 @@ public static class SetupCompleto
         // Objetivo no topo esquerdo
         Text objectiveText = CreateText(hud.transform, "TextoObjetivo", "Objetivo: Encontre os bilhetes da família (0/4)",
             new Vector2(270f, -40f), new Vector2(600f, 40f), 20, new Color(1f, 0.85f, 0.4f));
+        // Pivô no canto superior esquerdo: sem isso o texto começa 300 px
+        // à esquerda da posição e fica cortado na borda da tela.
+        objectiveText.rectTransform.pivot = new Vector2(0f, 1f);
         SetRect(objectiveText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(270f, -40f), new Vector2(600f, 40f));
         GameObject objectiveGo = new GameObject("ObjectiveUI");
         ObjectiveUI objectiveUI = objectiveGo.AddComponent<ObjectiveUI>();
@@ -297,6 +300,7 @@ public static class SetupCompleto
         // Chaves no topo esquerdo, abaixo do objetivo
         Text keysText = CreateText(hud.transform, "TextoChaves", "Chaves: nenhuma",
             new Vector2(270f, -80f), new Vector2(600f, 40f), 20, Color.white);
+        keysText.rectTransform.pivot = new Vector2(0f, 1f);
         SetRect(keysText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(270f, -80f), new Vector2(600f, 40f));
         GameObject keysGo = new GameObject("KeyInventoryUI");
         KeyInventoryUI keysUI = keysGo.AddComponent<KeyInventoryUI>();
