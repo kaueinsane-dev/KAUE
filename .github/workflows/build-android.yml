@@ -34,6 +34,9 @@ jobs:
           buildMethod: BuildKAUE.BuildAndroidCompleto
           buildsPath: build
           buildName: KAUE
+          # Sem versionamento semântico: ele aborta quando o cache do
+          # Library/ restaura a pasta e o git fica "dirty".
+          versioning: None
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
