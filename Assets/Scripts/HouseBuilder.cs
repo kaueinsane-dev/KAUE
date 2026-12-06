@@ -43,10 +43,31 @@ public class HouseBuilder : MonoBehaviour
 
     // ================= MATERIAIS =================
 
+    // O shader "Standard" NÃO entra no APK se nenhum material do projeto
+    // o referencia no Editor — e aqui todos os materiais são criados em
+    // runtime. Sem ele, Shader.Find("Standard") devolve null e a casa
+    // inteira fica invisível (tela preta no celular). Por isso o fallback:
+    // tenta Standard, depois "Legacy Shaders/Diffuse" (que sempre entra
+    // no build), e por último o shader do material padrão de um cubo.
+    private static Shader cachedShader;
+    public static Shader GetSafeShader()
+    {
+        if (cachedShader != null) return cachedShader;
+        cachedShader = Shader.Find("Standard");
+        if (cachedShader == null) cachedShader = Shader.Find("Legacy Shaders/Diffuse");
+        if (cachedShader == null)
+        {
+            GameObject tmp = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            cachedShader = tmp.GetComponent<Renderer>().sharedMaterial.shader;
+            GameObject.Destroy(tmp);
+        }
+        return cachedShader;
+    }
+
     private Material Mat(string name, Color color, float metallic = 0f, float smoothness = 0.4f)
     {
         if (materials.ContainsKey(name)) return materials[name];
-        Material m = new Material(Shader.Find("Standard"));
+        Material m = new Material(GetSafeShader());
         m.name = name;
         m.color = color;
         m.SetFloat("_Metallic", metallic);
@@ -110,10 +131,11 @@ public class HouseBuilder : MonoBehaviour
     private void BuildHouse()
     {
         // Fase 4: casa mais escura e assustadora, com neblina mais densa.
-        RenderSettings.ambientLight = new Color(0.04f, 0.04f, 0.05f);
+        // Luz ambiente 0.12 (era 0.04): escuro de terror, mas dá pra ver.
+        RenderSettings.ambientLight = new Color(0.12f, 0.12f, 0.13f);
         RenderSettings.fog = true;
         RenderSettings.fogColor = new Color(0.02f, 0.02f, 0.03f);
-        RenderSettings.fogDensity = 0.035f;
+        RenderSettings.fogDensity = 0.02f;
 
         Material floorWood = Mat("madeira", new Color(0.35f, 0.24f, 0.14f), 0f, 0.3f);
         Material floorDark = Mat("pisoEscuro", new Color(0.20f, 0.20f, 0.22f));
@@ -381,16 +403,17 @@ public class HouseBuilder : MonoBehaviour
 
     private void BuildLights()
     {
-        // Fase 4: luzes mais fracas, para a casa ficar mais escura.
+        // Luzes da casa: mais fortes que na Fase 4, para dar pra enxergar
+        // no celular (antes 0.3-0.45 era fraco demais e a casa sumia no escuro).
         Color warm = new Color(1f, 0.85f, 0.6f);
-        AddLight(new Vector3(-6f, 2.5f, -2f), warm, 0.45f, 9f); // sala
-        AddLight(new Vector3(6f, 2.5f, 0f), warm, 0.4f, 9f); // cozinha
-        AddLight(new Vector3(0f, 2.5f, 0f), warm, 0.35f, 8f); // corredor
-        AddLight(new Vector3(1f, 2.5f, 4f), warm, 0.35f, 7f); // quarto 1
-        AddLight(new Vector3(-6f, 2.5f, 4f), new Color(0.7f, 0.85f, 1f), 0.3f, 7f); // banheiro
-        AddLight(new Vector3(-5f, 5.5f, 3f), warm, 0.4f, 9f); // quarto 2
-        AddLight(new Vector3(0f, -0.5f, 0f), warm, 0.35f, 9f); // porão
-        AddLight(new Vector3(0f, 8.5f, 0f), warm, 0.35f, 9f); // sótão
+        AddLight(new Vector3(-6f, 2.5f, -2f), warm, 1.2f, 9f); // sala
+        AddLight(new Vector3(6f, 2.5f, 0f), warm, 1.1f, 9f); // cozinha
+        AddLight(new Vector3(0f, 2.5f, 0f), warm, 1f, 8f); // corredor
+        AddLight(new Vector3(1f, 2.5f, 4f), warm, 1f, 7f); // quarto 1
+        AddLight(new Vector3(-6f, 2.5f, 4f), new Color(0.7f, 0.85f, 1f), 0.9f, 7f); // banheiro
+        AddLight(new Vector3(-5f, 5.5f, 3f), warm, 1.1f, 9f); // quarto 2
+        AddLight(new Vector3(0f, -0.5f, 0f), warm, 1f, 9f); // porão
+        AddLight(new Vector3(0f, 8.5f, 0f), warm, 1f, 9f); // sótão
     }
 
     private void BuildBatteryPickups()
@@ -442,7 +465,7 @@ public class HouseBuilder : MonoBehaviour
         Renderer r = go.GetComponent<Renderer>();
         if (r != null)
         {
-            Material m = new Material(Shader.Find("Standard"));
+            Material m = new Material(GetSafeShader());
             m.color = new Color(0.95f, 0.92f, 0.8f);
             m.SetColor("_EmissionColor", new Color(0.3f, 0.28f, 0.2f));
             m.EnableKeyword("_EMISSION");
@@ -465,7 +488,7 @@ public class HouseBuilder : MonoBehaviour
         Renderer r = go.GetComponent<Renderer>();
         if (r != null)
         {
-            Material m = new Material(Shader.Find("Standard"));
+            Material m = new Material(GetSafeShader());
             m.color = new Color(0.9f, 0.75f, 0.2f);
             m.SetFloat("_Metallic", 0.8f);
             m.SetColor("_EmissionColor", new Color(0.5f, 0.4f, 0.1f));
@@ -488,7 +511,7 @@ public class HouseBuilder : MonoBehaviour
         Renderer r = go.GetComponent<Renderer>();
         if (r != null)
         {
-            Material m = new Material(Shader.Find("Standard"));
+            Material m = new Material(GetSafeShader());
             m.color = new Color(0.2f, 0.9f, 0.3f);
             m.SetColor("_EmissionColor", new Color(0.1f, 0.5f, 0.15f));
             m.EnableKeyword("_EMISSION");
