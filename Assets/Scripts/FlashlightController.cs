@@ -12,7 +12,7 @@ public class FlashlightController : MonoBehaviour
 {
     [Header("Luz")]
     public Light spotLight;
-    public float baseIntensity = 2.5f;
+    public float baseIntensity = 4.5f;
 
     [Header("Bateria")]
     public float maxBattery = 100f;
