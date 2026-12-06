@@ -140,7 +140,7 @@ public class ShadowCreature : MonoBehaviour
 
     private Material CreateShadowMaterial()
     {
-        Material mat = new Material(Shader.Find("Standard"));
+        Material mat = new Material(HouseBuilder.GetSafeShader());
         // Preto quase total, levemente azulado, liso como tecido molhado.
         mat.color = new Color(0.02f, 0.02f, 0.03f, 1f);
         mat.SetFloat("_Metallic", 0.05f);
@@ -159,7 +159,7 @@ public class ShadowCreature : MonoBehaviour
 
     private Material CreateEyeMaterial()
     {
-        Material mat = new Material(Shader.Find("Standard"));
+        Material mat = new Material(HouseBuilder.GetSafeShader());
         mat.color = new Color(1f, 0f, 0f, 1f);
         mat.SetColor("_EmissionColor", new Color(1f, 0.05f, 0.05f));
         mat.EnableKeyword("_EMISSION");
